@@ -1,0 +1,13 @@
+PASS: capacity and duplicates
+PASS: FIFO
+PASS: prerequisites and audit
+PASS: all ineligible and empty queue
+PASS: invalid requests, withdrawal, re-enrollment
+PASS: promotion failure rollback and lock release
+PASS: store isolation and sequence rollback
+PASS: concurrent capacity
+PASS: concurrent duplicates and drops
+PASS: concurrent FIFO and new enrollment
+PASS: retrieval and domain invariants
+PASS: 11 scenarios
+Five additional full standalone suite runs: all exited 0.

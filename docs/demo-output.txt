@@ -1,0 +1,13 @@
+EnrollmentResult[outcome=ENROLLED, registrationId=REG-1, learnerId=A, courseId=ADV_JAVA, waitlistPosition=null, stateChanged=true]
+EnrollmentResult[outcome=WAITLISTED, registrationId=REG-2, learnerId=B, courseId=ADV_JAVA, waitlistPosition=1, stateChanged=true]
+EnrollmentResult[outcome=WAITLISTED, registrationId=REG-3, learnerId=C, courseId=ADV_JAVA, waitlistPosition=2, stateChanged=true]
+EnrollmentResult[outcome=WAITLISTED, registrationId=REG-2, learnerId=B, courseId=ADV_JAVA, waitlistPosition=1, stateChanged=false]
+DropResult[outcome=DROPPED, learnerId=A, courseId=ADV_JAVA, promotedLearnerId=C, removedIneligibleLearnerIds=[B], operationId=OP-4, stateChanged=true]
+CourseSnapshot[courseId=ADV_JAVA, courseName=Advanced Java, capacity=1, enrolledCount=1, availableSeats=0, enrolled=[RegistrationSnapshot[registrationId=REG-3, learnerId=C, courseId=ADV_JAVA, status=ENROLLED, waitlistPosition=null]], waitlisted=[]]
+RegistrationChangelog[transitionId=1, operationId=OP-1, registrationId=REG-1, learnerId=A, courseId=ADV_JAVA, previousState=NOT_REGISTERED, newState=ENROLLED, reasonId=1, occurredAt=2026-12-03T11:10:01.011880744Z]
+RegistrationChangelog[transitionId=2, operationId=OP-2, registrationId=REG-2, learnerId=B, courseId=ADV_JAVA, previousState=NOT_REGISTERED, newState=WAITLISTED, reasonId=2, occurredAt=2026-12-03T11:10:01.067158519Z]
+RegistrationChangelog[transitionId=3, operationId=OP-3, registrationId=REG-3, learnerId=C, courseId=ADV_JAVA, previousState=NOT_REGISTERED, newState=WAITLISTED, reasonId=2, occurredAt=2026-12-03T11:10:01.067801904Z]
+RegistrationChangelog[transitionId=4, operationId=OP-4, registrationId=REG-1, learnerId=A, courseId=ADV_JAVA, previousState=ENROLLED, newState=NOT_REGISTERED, reasonId=3, occurredAt=2026-12-03T11:10:01.075562708Z]
+RegistrationChangelog[transitionId=5, operationId=OP-4, registrationId=REG-2, learnerId=B, courseId=ADV_JAVA, previousState=WAITLISTED, newState=NOT_REGISTERED, reasonId=6, occurredAt=2026-12-03T11:10:01.075562708Z]
+RegistrationChangelog[transitionId=6, operationId=OP-4, registrationId=REG-3, learnerId=C, courseId=ADV_JAVA, previousState=WAITLISTED, newState=ENROLLED, reasonId=5, occurredAt=2026-12-03T11:10:01.075562708Z]
+Concurrent registration: enrolled=10, waitlisted=90

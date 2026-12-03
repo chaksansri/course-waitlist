@@ -1,0 +1,7 @@
+PASS: capacity and duplicates
+PASS: FIFO
+Exception in thread "main" java.lang.AssertionError: Expected [B], got []
+	at com.courseregistration.VerificationSuite.eq(VerificationSuite.java:32)
+	at com.courseregistration.VerificationSuite.prerequisitesAndAudit(VerificationSuite.java:55)
+	at com.courseregistration.VerificationSuite.main(VerificationSuite.java:134)
+Mutated process exit code: 1
