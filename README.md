@@ -35,16 +35,16 @@ java -cp target/classes com.courseregistration.cli.Demo
 
 The demo runs a scripted scenario with one seat and three learners:
 
-| Action | Expected result |
-|---|---|
-| A enrolls | ENROLLED |
-| B enrolls | WAITLISTED, position 1 |
-| C enrolls | WAITLISTED, position 2 |
-| B enrolls again | WAITLISTED, position 1, stateChanged=false |
-| B loses prerequisite eligibility | Updated learner snapshot |
-| A drops | DROPPED; B removed, C promoted |
-| Final snapshot | C enrolled, no waitlisted learners |
-| Changelog | Six transitions; final three share an operation ID |
+| Action                           | Expected result                                    |
+| -------------------------------- | -------------------------------------------------- |
+| A enrolls                        | ENROLLED                                           |
+| B enrolls                        | WAITLISTED, position 1                             |
+| C enrolls                        | WAITLISTED, position 2                             |
+| B enrolls again                  | WAITLISTED, position 1, stateChanged=false         |
+| B loses prerequisite eligibility | Updated learner snapshot                           |
+| A drops                          | DROPPED; B removed, C promoted                     |
+| Final snapshot                   | C enrolled, no waitlisted learners                 |
+| Changelog                        | Six transitions; final three share an operation ID |
 
 Repeated drops and invalid requests are covered by automated tests rather than this scripted demo. The demo requires no interactive input.
 
@@ -102,6 +102,10 @@ Core Java completion is required at enrollment and promotion. An authoritative i
 - [AI usage record](docs/AI-USAGE.md)
 - [Verification and limitations](docs/VERIFICATION.md)
 
-Observed in the assembly environment: Java 21 compilation, 11 grouped verification scenarios, five additional complete runs, two CLI modes, and a mutation check detecting disabled promotion eligibility. Maven was unavailable, so `mvn clean verify` still requires execution on the candidate's machine. Candidate independent review and verification are not claimed.
+Observed in the assembly environment: Java 21 compilation, 11 grouped verification scenarios, five additional complete runs, two CLI modes, and a mutation check detecting disabled promotion eligibility. Maven was unavailable in the assembly environment. The candidate subsequently reported satisfactory local Maven verification; raw local output and detailed independent review evidence were not supplied.
 
 No starter project was supplied in the available conversation materials; this uses the assessment's in-memory fallback. No production deployment or durability is claimed.
+
+## Additional verification evidence
+
+On 2026-12-03, the assistant recompiled the packaged source and passed all 11 standalone scenario groups, ten additional full suite runs, and both CLI demos. See [the latest execution log](docs/reverification-output.txt). The candidate subsequently confirmed satisfactory local Maven verification on 2026-12-03. See [AI-USAGE.md](docs/AI-USAGE.md) and [VERIFICATION.md](docs/VERIFICATION.md) for the distinction between candidate-reported results and assistant-executed evidence.

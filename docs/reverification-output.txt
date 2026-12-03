@@ -1,0 +1,38 @@
+openjdk version "21.0.12.1" 2026-08-18
+OpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)
+PASS: capacity and duplicates
+PASS: FIFO
+PASS: prerequisites and audit
+PASS: all ineligible and empty queue
+PASS: invalid requests, withdrawal, re-enrollment
+PASS: promotion failure rollback and lock release
+PASS: store isolation and sequence rollback
+PASS: concurrent capacity
+PASS: concurrent duplicates and drops
+PASS: concurrent FIFO and new enrollment
+PASS: retrieval and domain invariants
+PASS: 11 scenarios
+Repeat 1: PASS: 11 scenarios
+Repeat 2: PASS: 11 scenarios
+Repeat 3: PASS: 11 scenarios
+Repeat 4: PASS: 11 scenarios
+Repeat 5: PASS: 11 scenarios
+Repeat 6: PASS: 11 scenarios
+Repeat 7: PASS: 11 scenarios
+Repeat 8: PASS: 11 scenarios
+Repeat 9: PASS: 11 scenarios
+Repeat 10: PASS: 11 scenarios
+EnrollmentResult[outcome=ENROLLED, registrationId=REG-1, learnerId=A, courseId=ADV_JAVA, waitlistPosition=null, stateChanged=true]
+EnrollmentResult[outcome=WAITLISTED, registrationId=REG-2, learnerId=B, courseId=ADV_JAVA, waitlistPosition=1, stateChanged=true]
+EnrollmentResult[outcome=WAITLISTED, registrationId=REG-3, learnerId=C, courseId=ADV_JAVA, waitlistPosition=2, stateChanged=true]
+EnrollmentResult[outcome=WAITLISTED, registrationId=REG-2, learnerId=B, courseId=ADV_JAVA, waitlistPosition=1, stateChanged=false]
+DropResult[outcome=DROPPED, learnerId=A, courseId=ADV_JAVA, promotedLearnerId=C, removedIneligibleLearnerIds=[B], operationId=OP-4, stateChanged=true]
+CourseSnapshot[courseId=ADV_JAVA, courseName=Advanced Java, capacity=1, enrolledCount=1, availableSeats=0, enrolled=[RegistrationSnapshot[registrationId=REG-3, learnerId=C, courseId=ADV_JAVA, status=ENROLLED, waitlistPosition=null]], waitlisted=[]]
+RegistrationChangelog[transitionId=1, operationId=OP-1, registrationId=REG-1, learnerId=A, courseId=ADV_JAVA, previousState=NOT_REGISTERED, newState=ENROLLED, reasonId=1, occurredAt=2026-12-03T11:42:51.406970362Z]
+RegistrationChangelog[transitionId=2, operationId=OP-2, registrationId=REG-2, learnerId=B, courseId=ADV_JAVA, previousState=NOT_REGISTERED, newState=WAITLISTED, reasonId=2, occurredAt=2026-12-03T11:42:51.448149128Z]
+RegistrationChangelog[transitionId=3, operationId=OP-3, registrationId=REG-3, learnerId=C, courseId=ADV_JAVA, previousState=NOT_REGISTERED, newState=WAITLISTED, reasonId=2, occurredAt=2026-12-03T11:42:51.449883852Z]
+RegistrationChangelog[transitionId=4, operationId=OP-4, registrationId=REG-1, learnerId=A, courseId=ADV_JAVA, previousState=ENROLLED, newState=NOT_REGISTERED, reasonId=3, occurredAt=2026-12-03T11:42:51.457491901Z]
+RegistrationChangelog[transitionId=5, operationId=OP-4, registrationId=REG-2, learnerId=B, courseId=ADV_JAVA, previousState=WAITLISTED, newState=NOT_REGISTERED, reasonId=6, occurredAt=2026-12-03T11:42:51.457491901Z]
+RegistrationChangelog[transitionId=6, operationId=OP-4, registrationId=REG-3, learnerId=C, courseId=ADV_JAVA, previousState=WAITLISTED, newState=ENROLLED, reasonId=5, occurredAt=2026-12-03T11:42:51.457491901Z]
+Concurrent registration: enrolled=10, waitlisted=90
